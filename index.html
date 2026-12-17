@@ -9,7 +9,7 @@
   CONFIGURACAO PENDENTE (pixel): preencher LP_CONFIG.pixelId quando o ID nosso existir
   e fazer push para main (redeploy automatico no mesmo projeto/link).
   NAO usar o pixel visto na LP original do concorrente.
-  Checkouts SyncPay do Funil (nunca Wiven/Hotmart) ja preenchidos.
+  Checkouts ja preenchidos nas variaveis LP_CONFIG.
 -->
 <script>
 window.LP_CONFIG = {
@@ -111,6 +111,25 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 .steps3{display:grid;gap:14px;margin-top:22px}
 @media(min-width:760px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bigcta{text-align:center;margin-top:26px}
+
+.carousel{position:relative;max-width:860px;margin:0 auto}
+.caro-track{display:flex;transition:transform .45s ease}
+.caro-slide{min-width:100%;padding:0 2px}
+.caro-slide img{border-radius:10px;border:1px solid var(--goldline)}
+.caro-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(11,18,34,.85);color:var(--cream);border:1px solid var(--gold);width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:2}
+.caro-btn.prev{left:8px}.caro-btn.next{right:8px}
+.caro-dots{text-align:center;margin-top:12px}
+.caro-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#3a4356;border:1px solid var(--goldline);margin:0 4px;cursor:pointer;padding:0}
+.caro-dot.on{background:var(--gold)}
+.plan .incl{list-style:none;padding:0;margin:14px 0}
+.plan .incl li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.06)}
+.plan .incl li:before{content:"\2713";position:absolute;left:2px;color:var(--green);font-weight:900}
+.plan .excl{list-style:none;padding:0;margin:6px 0 14px;color:var(--mut);font-size:.9rem}
+.plan .excl li{padding:5px 0 5px 28px;position:relative}
+.plan .excl li:before{content:"\2715";position:absolute;left:2px;color:#8a94a6;font-weight:900}
+.plan .per{color:var(--gold);font-weight:700;font-size:.92rem}
+.plan .once{color:var(--mut);font-size:.88rem;margin-top:2px}
+.planhead{text-align:center;border-bottom:1px solid rgba(217,164,65,.35);padding-bottom:14px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -126,12 +145,37 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
         <li>Cada encontro termina com <strong>uma pergunta direta sobre a sua própria casa</strong>, para ser respondida em voz alta, com a Bíblia aberta.</li>
         <li>Roteiro pronto de 30 minutos para quem lidera (ou acabou de entrar): você não improvisa o tema da semana.</li>
       </ul>
-      <a class="cta" href="#prova">Ver como funciona o Encontro 1 →</a>
+      <a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a>
       <p class="micro">🔒 Pagamento seguro · Acesso imediato após a confirmação · 7 dias de garantia</p>
     </div>
     <div><img class="heroimg" src="assets/hero-mockup.png" alt="Mockups dos materiais: trilha Fala em Casa e Guia do Condutor" width="1400" height="788"></div>
   </div>
 </header>
+
+
+<section class="alt" id="material">
+  <div class="wrap">
+    <h2>Veja o material <span class="hl">por dentro</span></h2>
+    <div class="rule"><i></i></div>
+    <div class="carousel" id="carousel">
+      <div style="overflow:hidden;border-radius:10px">
+        <div class="caro-track">
+          <div class="caro-slide"><img src="assets/hero-mockup.png" alt="Mockups dos materiais: trilha Fala em Casa e Guia do Condutor"></div>
+          <div class="caro-slide"><img src="assets/prova-aberta.png" alt="Estudo aberto: Cena, Palavra e Fala"></div>
+          <div class="caro-slide"><img src="assets/mesa-aberta.png" alt="Homem abrindo a apostila na mesa, com Bíblia aberta e café"></div>
+          <div class="caro-slide"><img src="assets/guia-condutor.png" alt="Guia do Condutor sobre a mesa com Bíblia aberta"></div>
+          <div class="caro-slide"><img src="assets/cena-encontro.png" alt="Dois homens estudando com a Bíblia aberta sobre a mesa"></div>
+          <div class="caro-slide"><img src="assets/bonus-covers.png" alt="Capas dos 3 bônus do plano Completo"></div>
+        </div>
+      </div>
+      <button class="caro-btn prev" type="button" aria-label="Slide anterior">&#8249;</button>
+      <button class="caro-btn next" type="button" aria-label="Próximo slide">&#8250;</button>
+      <div class="caro-dots"></div>
+    </div>
+    <p class="caption">Passe os slides para ver as capas, as páginas abertas e o material na mesa.</p>
+    <div class="bigcta"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></div>
+  </div>
+</section>
 
 <section class="alt" id="prova">
   <div class="wrap">
@@ -150,7 +194,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
       <li><strong>Desafio da semana</strong> e <strong>oração</strong> para fechar — uma atitude concreta até o próximo encontro.</li>
     </ol>
     <p class="subc" style="margin-top:18px">Roteiro-base de <strong>cerca de 30 minutos</strong> quando a semana está corrida; o mesmo material cabe em encontros maiores, se o grupo tiver tempo. Você não precisa ser pastor nem ter curso de teologia.</p>
-    <div class="bigcta"><a class="cta" href="#oferta">Ver os planos e os preços →</a></div>
+    <div class="bigcta"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></div>
   </div>
 </section>
 
@@ -210,7 +254,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
         <p class="caption">O Guia do Condutor: 1 página por encontro — o que falar, o que não deixar escapar e o que fazer quando o homem calar. Porque ele vai calar no primeiro.</p>
       </div>
     </div>
-    <div class="bigcta"><a class="cta" href="#oferta">Começar pelo Encontro 1 já no próximo encontro →</a></div>
+    <div class="bigcta"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></div>
     <p class="micro" style="text-align:center">🔒 Pagamento seguro · Acesso imediato após a confirmação</p>
   </div>
 </section>
@@ -236,27 +280,43 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
       <div class="card"><span class="badge">Bônus 3</span><h3>Envio no seu WhatsApp + atualizações</h3><p>Os estudos e lembretes prontos para colar no grupo, e atualizações futuras sem custo extra. Entrega também pelo WhatsApp, só no Completo.</p></div>
     </div>
 
-    <h2 style="margin-top:44px">Dois jeitos de começar</h2>
+    <div id="planos" style="margin-top:44px">
+    <h2>Dois jeitos de começar</h2>
     <div class="rule"><i></i></div>
     <p class="center" style="color:var(--mut)">Pagamento único. Sem mensalidade.</p>
     <div class="grid hero2" style="margin-top:18px;align-items:stretch">
       <div class="plan">
-        <h3 style="margin-top:0">Básico</h3>
+        <div class="planhead"><span class="badge">Plano Básico</span><h3 style="margin-top:10px">Comece pelos primeiros encontros</h3></div>
+        <ul class="incl">
+          <li>Começo da trilha Fala em Casa (Cena → Palavra → Fala)</li>
+          <li>Guia do Condutor, 1 página por encontro</li>
+          <li>Para imprimir ou abrir no celular</li>
+        </ul>
+        <ul class="excl">
+          <li>Não inclui o acervo completo de estudos</li>
+          <li>Não inclui os 3 bônus</li>
+        </ul>
         <div class="price">R$17,90</div>
-        <p>Para começar a trilha dos primeiros encontros com o Guia do Condutor.</p>
-        <a class="cta sec" data-checkout="basico" href="#" rel="nofollow sponsored">Começar pelo Encontro 1 — R$17,90</a>
+        <div class="once">você paga uma vez só</div>
+        <div class="per">menos de R$1,50 por encontro da trilha</div>
+        <p style="margin-top:16px"><a class="cta" data-checkout="basico" href="#" rel="nofollow sponsored" style="width:100%">QUERO MEUS 12 ENCONTROS</a></p>
       </div>
       <div class="plan destaque">
-        <span class="badge">O mais completo</span>
-        <h3>Completo — a trilha + o acervo completo + os 3 bônus</h3>
-        <div class="price">R$27,90</div>
-        <ul>
+        <div class="planhead"><span class="badge">O mais completo</span><h3 style="margin-top:10px">Plano Completo: trilha + acervo + bônus</h3></div>
+        <ul class="incl">
           <li>Trilha Fala em Casa completa</li>
+          <li>Guia do Condutor, 1 página por encontro</li>
           <li>Acervo completo de estudos em PDF</li>
-          <li>Os 3 bônus, com entrega também pelo WhatsApp</li>
+          <li>Bônus 1: 30 Conversas que Ninguém Tem Coragem de Puxar</li>
+          <li>Bônus 2: Raio-X do Homem</li>
+          <li>Bônus 3: envio no seu WhatsApp + atualizações</li>
         </ul>
-        <a class="cta" data-checkout="completo" href="#" rel="nofollow sponsored">Quero o Completo — R$27,90 →</a>
+        <div class="price">R$27,90</div>
+        <div class="once">você paga uma vez só</div>
+        <div class="per">a trilha inteira pelos 12 encontros, com tudo junto</div>
+        <p style="margin-top:16px"><a class="cta" data-checkout="completo" href="#" rel="nofollow sponsored" style="width:100%">QUERO MEUS 12 ENCONTROS COMPLETOS</a></p>
       </div>
+    </div>
     </div>
     <p class="micro" style="text-align:center;margin-top:14px">🔒 Pagamento seguro · Acesso imediato após a confirmação · 7 dias de garantia</p>
   </div>
@@ -264,10 +324,10 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 
 <section>
   <div class="wrap">
-    <h2>Da compra <span class="hl">ao primeiro encontro</span></h2>
+    <h2>Do primeiro clique <span class="hl">ao primeiro encontro</span></h2>
     <div class="rule"><i></i></div>
     <div class="steps3">
-      <div class="card"><div class="stepnum">Passo 1</div><h3>Escolha o plano e pague uma vez só</h3><p>Pagamento único via SyncPay: Básico R$17,90 ou Completo R$27,90. Sem mensalidade.</p></div>
+      <div class="card"><div class="stepnum">Passo 1</div><h3>Escolha o seu plano</h3><p>Básico R$17,90 ou Completo R$27,90. Pagamento único, sem mensalidade.</p></div>
       <div class="card"><div class="stepnum">Passo 2</div><h3>Receba na hora</h3><p>O acesso aos PDFs chega no seu e-mail logo após a confirmação. No Completo, também pelo WhatsApp.</p></div>
       <div class="card"><div class="stepnum">Passo 3</div><h3>Abra o Encontro 1</h3><p>Imprima ou abra no celular e leve o Encontro 1 para o primeiro encontro — já no próximo, sem preparar nada do zero.</p></div>
     </div>
@@ -309,7 +369,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <p class="quote">“Queria ter aprendido isso antes de perder minha família.”</p>
     <p style="font-size:.85rem;color:var(--mut)">Comentário literal em vídeo público sobre homens — a voz do público, não um depoimento sobre este material.</p>
     <p class="subc" style="margin-top:18px">Daqui a uma semana você tem um encontro marcado. A pergunta é só esta: você chega com improviso, ou com uma cena de Jesus, um versículo e a pergunta certa para o homem falar a verdade em casa? Você não precisa ser pastor. Precisa de um caminho curto, bíblico e pronto para esta semana.</p>
-    <p style="margin-top:22px"><a class="cta" data-checkout="completo" href="#oferta">Garantir meu acesso agora →</a></p>
+    <p style="margin-top:22px"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></p>
     <p class="micro" style="text-align:center;margin-top:12px">🔒 Pagamento seguro · Acesso imediato · 7 dias de garantia</p>
   </div>
 </section>
@@ -337,6 +397,18 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
       if(window.fbq && cfg.pixelId){ fbq("track","InitiateCheckout",{content_name:plan}); }
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var car=document.getElementById("carousel"); if(!car) return;
+  var track=car.querySelector(".caro-track"), slides=car.querySelectorAll(".caro-slide"), dotsBox=car.querySelector(".caro-dots"), i=0;
+  slides.forEach(function(_,idx){ var d=document.createElement("button"); d.type="button"; d.className="caro-dot"+(idx===0?" on":""); d.setAttribute("aria-label","Slide "+(idx+1)); d.addEventListener("click",function(){go(idx)}); dotsBox.appendChild(d); });
+  var dots=dotsBox.querySelectorAll(".caro-dot");
+  function go(n){ i=(n+slides.length)%slides.length; track.style.transform="translateX(-"+(i*100)+"%)"; dots.forEach(function(d,idx){d.classList.toggle("on",idx===i)}); }
+  car.querySelector(".prev").addEventListener("click",function(){go(i-1)});
+  car.querySelector(".next").addEventListener("click",function(){go(i+1)});
 })();
 </script>
 </body>
