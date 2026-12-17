@@ -44,7 +44,7 @@ window.LP_CONFIG = {
   --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--txt);line-height:1.55}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--txt);line-height:1.5;text-align:center}
 .wrap{max-width:1060px;margin:0 auto;padding-left:20px;padding-right:20px}
 .hero,.wrap{padding-left:20px;padding-right:20px}
 img{max-width:100%;height:auto;display:block}
@@ -56,10 +56,10 @@ h3{font-family:var(--serif);color:var(--cream);margin:.7em 0 .3em;font-size:1.15
 p{margin:.6em 0}
 .eyebrow{display:inline-block;border:1px solid var(--goldline);color:var(--gold);border-radius:6px;padding:6px 12px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(217,164,65,.06)}
 .lead{color:var(--mut);font-size:1.05rem;max-width:640px}
-.hero{padding-top:34px;padding-bottom:8px}
+.hero{padding-top:22px;padding-bottom:6px;text-align:center}.hero .lead{margin-left:auto;margin-right:auto}.heroimg{max-width:520px;margin:14px auto 16px;width:100%}@media(max-width:640px){.heroimg{max-width:350px;margin-top:10px}.hero h1{font-size:1.65rem}}section p,.card p,.plan p{margin-left:auto;margin-right:auto}details p{text-align:center}summary{text-align:center;padding-right:36px}.checks li,.roteiro li,.plan li{text-align:left}
 .grid{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
 .grid>*{min-width:0}
-@media(min-width:900px){.grid.hero2{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}}
+@media(min-width:900px){.grid.hero2{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}}header .grid.hero2{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}
 .checks{list-style:none;padding:0;margin:18px 0 20px;display:grid;gap:10px}
 .checks li{background:var(--card);border:1px solid var(--goldline);border-radius:8px;padding:12px 14px 12px 46px;position:relative;font-size:.96rem}
 .checks li:before{content:"✓";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#141005;font-weight:900;text-align:center;line-height:22px;font-size:.8rem}
@@ -68,7 +68,7 @@ p{margin:.6em 0}
 .cta.sec{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none;width:auto;text-transform:none;letter-spacing:0}
 @media(min-width:640px){.cta{width:auto}}
 .micro{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
-@media(min-width:640px){.micro{text-align:left}}
+@media(min-width:640px){.micro{text-align:center}}
 .heroimg{border-radius:10px}
 section{padding:44px 0}
 .alt{background:var(--bg2)}
@@ -113,10 +113,15 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 @media(min-width:760px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bigcta{text-align:center;margin-top:26px}
 
-.carousel{position:relative;max-width:860px;margin:0 auto}
-.caro-track{display:flex;transition:transform .45s ease}
-.caro-slide{min-width:100%;padding:0 2px}
-.caro-slide img{border-radius:10px;border:1px solid var(--goldline);width:auto;height:min(620px,125vw);margin:0 auto}
+.carousel{position:relative;max-width:100%;margin:0 auto;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:grab;touch-action:pan-y}
+.caro-viewport{overflow:hidden}
+.caro-track{display:flex;width:max-content;animation:caroScroll 55s linear infinite;will-change:transform}
+.carousel.paused .caro-track{animation-play-state:paused}
+.carousel.paused{cursor:grabbing}
+@keyframes caroScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.caro-slide{flex:0 0 260px;width:260px;padding:0 6px}
+.caro-slide img{border-radius:10px;border:1px solid var(--goldline);width:100%;height:350px;object-fit:cover;pointer-events:none}
+@media(max-width:640px){.caro-slide{flex-basis:210px;width:210px}.caro-slide img{height:285px}}
 .caro-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(11,18,34,.85);color:var(--cream);border:1px solid var(--gold);width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:2}
 .caro-btn.prev{left:8px}.caro-btn.next{right:8px}
 .caro-dots{text-align:center;margin-top:12px}
@@ -154,16 +159,12 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <div>
       <span class="eyebrow">Para quem lidera ou acabou de entrar num grupo de homens</span>
       <h1 style="margin-top:16px">Volte a falar a verdade <span class="hl">em casa</span> em 12 encontros semanais, <span class="hl">sem precisar ser pastor</span></h1>
-      <p class="lead">Uma cena de Jesus, um versículo e uma pergunta que você responde em voz alta. É o mecanismo Cena → Palavra → Fala, desenhado para a dupla ou o grupo pequeno, não para a palestra muda.</p>
-      <ul class="checks">
-        <li>Não é sua culpa você ainda não ter as palavras certas. O culpado é o <strong>Silêncio em casa</strong>: o homem presente na cadeira e ausente na conversa.</li>
-        <li>Cada encontro termina com <strong>uma pergunta direta sobre a sua própria casa</strong>, para ser respondida em voz alta, com a Bíblia aberta.</li>
-        <li>Roteiro pronto de 30 minutos para quem lidera (ou acabou de entrar): você não improvisa o tema da semana.</li>
-      </ul>
-      <a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a>
-      <p class="micro">🔒 Pagamento seguro · Acesso imediato após a confirmação · 7 dias de garantia</p>
+      <p class="lead">Uma cena de Jesus, um versículo e uma pergunta para responder <strong>em voz alta</strong>. 12 encontros de 30 minutos, em dupla ou grupo pequeno.</p>
     </div>
-    <div><img class="heroimg" src="assets/hero-mockup.png" alt="Mockups dos materiais: trilha Fala em Casa e Guia do Condutor" width="1400" height="788"></div>
+    <div><img class="heroimg" src="assets/hero-mockup.png" alt="Mockups dos materiais: trilha Fala em Casa e Guia do Condutor" width="1400" height="788">
+      <a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a>
+      <p class="micro">🔒 Pagamento seguro · Acesso imediato · 7 dias de garantia</p>
+    </div>
   </div>
 </header>
 
@@ -173,7 +174,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <h2>Veja o material <span class="hl">por dentro</span></h2>
     <div class="rule"><i></i></div>
     <div class="carousel" id="carousel">
-      <div style="overflow:hidden;border-radius:10px">
+      <div class="caro-viewport">
         <div class="caro-track">
           <div class="caro-slide"><img src="assets/enc-01-rio.png" alt="Encontro 01: O homem que desce ao rio"></div>
           <div class="caro-slide"><img src="assets/enc-02-deserto.png" alt="Encontro 02: Quarenta dias sem atalho"></div>
@@ -189,11 +190,8 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
           <div class="caro-slide"><img src="assets/enc-12-barco.png" alt="Encontro 12: Tempestade no barco"></div>
         </div>
       </div>
-      <button class="caro-btn prev" type="button" aria-label="Slide anterior">&#8249;</button>
-      <button class="caro-btn next" type="button" aria-label="Próximo slide">&#8250;</button>
-      <div class="caro-dots"></div>
     </div>
-    <p class="caption">Passe os slides para ver os 12 encontros da trilha, um por semana.</p>
+    <p class="caption">Os 12 encontros, em rolagem contínua. Segure para pausar e olhar.</p>
     <div class="bigcta"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></div>
   </div>
 </section>
@@ -205,16 +203,16 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <div class="imgbox" style="max-width:860px;margin:0 auto">
       <img src="assets/prova-aberta.png" alt="Estudo aberto mostrando o formato de cada encontro: Cena, Palavra e Fala" width="1400" height="788">
     </div>
-    <p class="caption">O formato aberto de cada encontro — não é palestra muda. Você abre, conduz e o homem fala em voz alta.</p>
-    <h3 class="center" style="margin-top:28px">O roteiro de cada encontro, parte por parte:</h3>
+    <p class="caption">Assim é cada encontro: você abre, conduz e o homem fala em voz alta.</p>
+    <h3 class="center" style="margin-top:28px">O roteiro de cada encontro:</h3>
     <ol class="roteiro" style="max-width:760px;margin-left:auto;margin-right:auto">
-      <li><strong>Cena</strong> — uma cena da vida de Jesus, narrada em poucas linhas. O homem vê a própria história dentro da cena.</li>
-      <li><strong>Versículo-chave</strong> para guardar na semana e conferir no texto. A conversa fica presa na Bíblia, não na opinião de cada um.</li>
-      <li><strong>Princípios</strong> que a cena ensina, com aplicação em casa, no trabalho e na igreja.</li>
-      <li><strong>Pergunta sobre a própria casa</strong>, para responder <strong>em voz alta</strong> antes de o encontro acabar.</li>
-      <li><strong>Desafio da semana</strong> e <strong>oração</strong> para fechar — uma atitude concreta até o próximo encontro.</li>
+      <li><strong>Cena</strong> — uma cena de Jesus, em poucas linhas.</li>
+      <li><strong>Versículo-chave</strong> para guardar e conferir no texto.</li>
+      <li><strong>Princípios</strong> da cena, com aplicação em casa, no trabalho e na igreja.</li>
+      <li><strong>Pergunta sobre a própria casa</strong>, para responder <strong>em voz alta</strong>.</li>
+      <li><strong>Desafio da semana</strong> e <strong>oração</strong> para fechar.</li>
     </ol>
-    <p class="subc" style="margin-top:18px">Roteiro-base de <strong>cerca de 30 minutos</strong> quando a semana está corrida; o mesmo material cabe em encontros maiores, se o grupo tiver tempo. Você não precisa ser pastor nem ter curso de teologia.</p>
+    <p class="subc" style="margin-top:18px">Cerca de <strong>30 minutos</strong> por encontro. Sem precisar ser pastor.</p>
     <div class="bigcta"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></div>
   </div>
 </section>
@@ -224,18 +222,18 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <h2>Para quem é <span class="hl">este material</span></h2>
     <div class="rule"><i></i></div>
     <ul class="checks" style="max-width:760px;margin:0 auto">
-      <li>Para o homem que lidera um grupo de homens — ou acabou de aceitar discipular um homem — e quer uma palavra bíblica pronta, sem montar material na véspera.</li>
-      <li>Para o pai de primeira viagem que sentiu o peso da frase: <strong>“Preciso ser esse homem.”</strong></li>
-      <li>Para o homem que errou feio no casamento, passou pelo divórcio e está recomeçando: <strong>“para que eu venha ser restaurado e me torne um homem de honra.”</strong></li>
-      <li>Para quem caminha em dupla, toda semana, com a Bíblia aberta na mesa — e quer que a conversa chegue onde precisa chegar.</li>
-      <li>Para o culto doméstico e o grupo pequeno: o mesmo roteiro serve para a mesa de casa e para a roda de homens.</li>
+      <li>Para quem lidera um grupo de homens — ou acabou de aceitar discipular um homem.</li>
+      <li>Para o pai de primeira viagem: <strong>“Preciso ser esse homem.”</strong></li>
+      <li>Para quem está recomeçando depois de errar no casamento: <strong>“me torne um homem de honra.”</strong></li>
+      <li>Para quem caminha em dupla, toda semana, com a Bíblia aberta.</li>
+      <li>Para o culto doméstico e o grupo pequeno.</li>
     </ul>
-    <p class="center" style="font-size:.85rem;color:var(--mut);margin-top:16px">Frases literais de comentários públicos no YouTube, vídeo “Homens de Verdade”, 467.609 visualizações. São a voz do público, não depoimentos sobre este material.</p>
-    <p class="subc" style="margin-top:14px">Repare no padrão: nenhum deles está pedindo mais um estudo bonito para a estante. Estão pedindo uma palavra que chegue <strong>antes</strong> de a família rachar — e que eles consigam <strong>falar em voz alta</strong>, primeiro para Deus, depois em casa. É aqui que o <strong>Silêncio em casa</strong> trabalha: não é falta de fé, é o homem que aprendeu a engolir tudo e responde “tá tudo bem”.</p>
+    <p class="center" style="font-size:.85rem;color:var(--mut);margin-top:16px">Frases de comentários públicos (YouTube, “Homens de Verdade”). A voz do público — não depoimentos sobre este material.</p>
+    <p class="subc" style="margin-top:14px">O pedido é o mesmo: uma palavra para <strong>falar em voz alta em casa</strong>, antes de a família rachar.</p>
     <div class="imgbox" style="max-width:860px;margin:26px auto 0">
       <img src="assets/vespera.png" alt="Homem orando tranquilo diante da Bíblia e das apostilas, na véspera do encontro" width="1400" height="788">
     </div>
-    <p class="caption">Na véspera, com o material pronto: tempo de oração pelos homens, não de montar material.</p>
+    <p class="caption">Na véspera: tempo de oração, não de montar material.</p>
   </div>
 </section>
 
@@ -246,13 +244,13 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <div class="imgbox" style="max-width:860px;margin:0 auto 26px">
       <img src="assets/cena-encontro.png" alt="Dois homens de costas estudando com a Bíblia aberta sobre a mesa" width="1400" height="788">
     </div>
-    <p class="caption">Cada encontro na mesa, com a Bíblia aberta — não mais uma palestra muda.</p>
+    <p class="caption">Na mesa, com a Bíblia aberta — não uma palestra muda.</p>
     <div class="grid cards" style="margin-top:26px">
-      <div class="card"><div class="stepnum">Passo 1</div><h3>Cena</h3><p>Uma cena da vida de Jesus, narrada em poucas linhas. O homem vê a própria história dentro da cena, não uma aula distante.</p></div>
-      <div class="card"><div class="stepnum">Passo 2</div><h3>Palavra</h3><p>Um versículo-chave para guardar na semana e conferir no texto. A conversa fica presa na Bíblia, não na opinião de cada um.</p></div>
-      <div class="card"><div class="stepnum">Passo 3</div><h3>Fala</h3><p>Uma pergunta direta sobre a casa dele, para responder <strong>em voz alta</strong> antes de o encontro acabar. Sem isso, vira palestra muda: todo mundo ouve, ninguém muda.</p></div>
+      <div class="card"><div class="stepnum">Passo 1</div><h3>Cena</h3><p>Uma cena de Jesus, em poucas linhas. O homem se vê dentro dela.</p></div>
+      <div class="card"><div class="stepnum">Passo 2</div><h3>Palavra</h3><p>Um versículo-chave para guardar e conferir no texto.</p></div>
+      <div class="card"><div class="stepnum">Passo 3</div><h3>Fala</h3><p>Uma pergunta sobre a casa dele, para responder <strong>em voz alta</strong>.</p></div>
     </div>
-    <p class="subc" style="margin-top:22px"><strong>O que este material NÃO promete:</strong> não promete cura, não promete restaurar um casamento por si só, não promete que ninguém mais vai errar. Promete o caminho curto e bíblico para o homem voltar a falar a verdade em casa, um encontro por semana, na presença de outro homem que tem a Bíblia aberta ao lado.</p>
+    <p class="subc" style="margin-top:22px">Um encontro por semana, com a Bíblia aberta ao lado, para voltar a falar a verdade em casa.</p>
   </div>
 </section>
 
@@ -263,16 +261,16 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <div class="grid hero2">
       <div>
         <ul class="checks" style="margin-top:0">
-          <li><strong>A noite anterior volta a ser sua.</strong> O estudo já está pronto: você gasta o tempo orando pelos homens, e não montando material. Improvisar tem custo — a noite anterior montando, o encontro que vira monólogo, o homem que sai calado do jeito que entrou.</li>
-          <li><strong>Serve na dupla, no grupo e em casa.</strong> A mesma cena vira conversa na roda, discipulado em dupla ou culto doméstico.</li>
-          <li><strong>Todo princípio vem com o versículo.</strong> O grupo confere no texto, e a conversa não fica presa em opinião.</li>
-          <li><strong>Perguntas que fazem o homem falar.</strong> Diretas e práticas, sobre casa, trabalho e igreja, sem expor ninguém.</li>
-          <li><strong>O próximo encontro já está marcado.</strong> Um tema por semana, começo, meio e pergunta de fechamento já escritos — sem a pergunta <em>“o que eu ensino nesta semana?”</em></li>
+          <li><strong>A noite anterior volta a ser sua.</strong> O estudo já está pronto: é tempo de oração, não de montar material.</li>
+          <li><strong>Serve na dupla, no grupo e em casa.</strong></li>
+          <li><strong>Todo princípio vem com o versículo.</strong></li>
+          <li><strong>Perguntas diretas</strong> sobre casa, trabalho e igreja, sem expor ninguém.</li>
+          <li><strong>O próximo encontro já está marcado.</strong> Um tema por semana, já escrito.</li>
         </ul>
       </div>
       <div>
         <div class="imgbox"><img src="assets/guia-condutor.png" alt="Guia do Condutor sobre a mesa com Bíblia aberta, café e caneta" width="1400" height="788"></div>
-        <p class="caption">O Guia do Condutor: 1 página por encontro — o que falar, o que não deixar escapar e o que fazer quando o homem calar. Porque ele vai calar no primeiro.</p>
+        <p class="caption">Guia do Condutor: 1 página por encontro, com o que falar — e o que fazer se ele calar.</p>
       </div>
     </div>
     <div class="bigcta"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></div>
@@ -285,9 +283,9 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <h2>Tudo o que vem <span class="hl">no material</span></h2>
     <div class="rule"><i></i></div>
     <div class="grid cards">
-      <div class="card"><h3 style="margin-top:0">Trilha Fala em Casa — 12 encontros semanais</h3><p>O caminho remodelado Cena → Palavra → Fala, em sequência de uso para dupla ou grupo pequeno, com a pergunta final para responder em voz alta. A trilha é o caminho de uso dentro do acervo de estudos; não é um produto separado dele.</p></div>
-      <div class="card"><h3 style="margin-top:0">Guia do Condutor (1 página por encontro)</h3><p>O passo a passo de cada encontro: o que falar, o que não deixar escapar, o que fazer se o homem calar — e a pergunta seguinte, já pronta, para quando ele travar.</p></div>
-      <div class="card"><h3 style="margin-top:0">Base completa de estudos em cenas de Jesus (PDF)</h3><p>O acervo de estudos do qual a trilha é montada: cena, versículo-chave, princípios, aplicação, perguntas, desafio e oração. Use no celular ou imprima.</p></div>
+      <div class="card"><h3 style="margin-top:0">Trilha Fala em Casa — 12 encontros</h3><p>Cena → Palavra → Fala, um por semana, para dupla ou grupo pequeno.</p></div>
+      <div class="card"><h3 style="margin-top:0">Guia do Condutor</h3><p>1 página por encontro: o que falar e o que fazer se ele calar.</p></div>
+      <div class="card"><h3 style="margin-top:0">Acervo completo de estudos (PDF)</h3><p>Cena, versículo, princípios, perguntas, desafio e oração. No celular ou impresso.</p></div>
     </div>
 
     <h2 style="margin-top:44px">E no <span class="hl">Completo</span> ainda vêm 3 bônus</h2>
@@ -296,9 +294,9 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
       <img src="assets/bonus-covers.png" alt="Capas dos 3 bônus: 30 Conversas, Raio-X do Homem e No Seu WhatsApp" width="1400" height="788">
     </div>
     <div class="grid cards" style="margin-top:22px">
-      <div class="card"><span class="badge">Bônus 1</span><h3>30 Conversas que Ninguém Tem Coragem de Puxar</h3><p>No grupo, o homem responde “tá tudo bem” e leva o peso sozinho para casa. Roteiros prontos para abrir dívida, casamento frio, filhos, solidão e tentações — com a Bíblia na mão, sem expor ninguém.</p></div>
-      <div class="card"><span class="badge">Bônus 2</span><h3>Raio-X do Homem</h3><p>40 perguntas em 8 áreas para enxergar onde a casa está pedindo socorro, com plano prático de 30 dias. Você responde em particular; o resultado fica só com você.</p></div>
-      <div class="card"><span class="badge">Bônus 3</span><h3>Envio no seu WhatsApp + atualizações</h3><p>Os estudos e lembretes prontos para colar no grupo, e atualizações futuras sem custo extra. Entrega também pelo WhatsApp, só no Completo.</p></div>
+      <div class="card"><span class="badge">Bônus 1</span><h3>30 Conversas que Ninguém Tem Coragem de Puxar</h3><p>Roteiros para abrir dívida, casamento, filhos, solidão e tentações — sem expor ninguém.</p></div>
+      <div class="card"><span class="badge">Bônus 2</span><h3>Raio-X do Homem</h3><p>40 perguntas em 8 áreas, com plano de 30 dias. Só para você.</p></div>
+      <div class="card"><span class="badge">Bônus 3</span><h3>Envio no seu WhatsApp + atualizações</h3><p>Estudos e lembretes prontos para o grupo, só no Completo.</p></div>
     </div>
 
     <div id="planos" style="margin-top:44px">
@@ -348,9 +346,9 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <h2>Do primeiro clique <span class="hl">ao primeiro encontro</span></h2>
     <div class="rule"><i></i></div>
     <div class="steps3">
-      <div class="card"><div class="stepnum">Passo 1</div><h3>Escolha o seu plano</h3><p>Básico R$17,90 ou Completo R$27,90. Pagamento único, sem mensalidade.</p></div>
-      <div class="card"><div class="stepnum">Passo 2</div><h3>Receba na hora</h3><p>O acesso aos PDFs chega no seu e-mail logo após a confirmação. No Completo, também pelo WhatsApp.</p></div>
-      <div class="card"><div class="stepnum">Passo 3</div><h3>Abra o Encontro 1</h3><p>Imprima ou abra no celular e leve o Encontro 1 para o primeiro encontro — já no próximo, sem preparar nada do zero.</p></div>
+      <div class="card"><div class="stepnum">Passo 1</div><h3>Escolha o plano</h3><p>Básico R$17,90 ou Completo R$27,90.</p></div>
+      <div class="card"><div class="stepnum">Passo 2</div><h3>Receba na hora</h3><p>Os PDFs chegam no e-mail logo após a confirmação.</p></div>
+      <div class="card"><div class="stepnum">Passo 3</div><h3>Abra o Encontro 1</h3><p>Leve para o primeiro encontro, sem preparar nada do zero.</p></div>
     </div>
   </div>
 </section>
@@ -359,15 +357,15 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   <div class="wrap center">
     <span class="badge">Quem montou o material</span>
     <p class="quote" style="margin-top:18px">“Eu não sou pastor. E foi exatamente por isso que este material existe.”</p>
-    <div class="subc" style="text-align:left;margin-top:18px">
-      <p>Quem já sentou numa roda de homens sabe: o encontro começa bem, o tema é bom, mas quando chega a pergunta de verdade, todo mundo responde “tá tudo bem” — e cada um leva o peso sozinho para casa.</p>
-      <p>Eu montei um caminho curto e bíblico para quebrar isso: 12 encontros semanais, em dupla ou em grupo pequeno, cada um saindo de uma cena de Jesus, com um versículo para guardar e uma pergunta para responder em voz alta sobre a própria casa. Sem teoria longa. Sem depender de improviso. Com a Bíblia aberta na mesa.</p>
+    <div class="subc" style="text-align:center;margin-top:18px">
+      <p>Na roda de homens, quando chega a pergunta de verdade, todo mundo responde “tá tudo bem”.</p>
+      <p>Montei um caminho curto: 12 encontros, uma cena de Jesus, um versículo e uma pergunta em voz alta sobre a própria casa.</p>
     </div>
     <!-- PENDENTE: nome/foto reais entram quando o HEAD fornecer. Nao inventar. -->
     <div class="garantia">
       <div class="seal"><b>7</b><span>dias</span></div>
       <h3 style="margin-top:0">7 dias para testar no seu grupo</h3>
-      <p><strong>Garantia única de 7 dias:</strong> receba, leia, conduza o primeiro encontro. Se não servir para o seu grupo ou para a sua dupla, peça o reembolso dentro de 7 dias e receba 100% do valor de volta. Sem perguntas, sem letra miúda.</p>
+      <p><strong>7 dias de garantia:</strong> conduza o primeiro encontro. Se não servir, receba 100% de volta.</p>
     </div>
   </div>
 </section>
@@ -376,20 +374,20 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   <div class="wrap">
     <h2>Perguntas frequentes</h2>
     <div class="rule"><i></i></div>
-    <details><summary>1. Preciso ser pastor ou ter teologia?</summary><p>Não. O roteiro foi pensado para o homem comum que ama a Cristo e caminha com outros homens — o Guia do Condutor traz 1 página por encontro, com o que falar e o que fazer se o homem calar.</p></details>
-    <details><summary>2. Funciona em dupla, grupo pequeno ou família?</summary><p>Sim: a trilha foi desenhada para dupla e grupo pequeno, com pergunta final em voz alta. O acervo também serve para culto doméstico.</p></details>
-    <details><summary>3. Quanto tempo dura cada encontro?</summary><p>O roteiro-base cabe em cerca de 30 minutos; você estende se o grupo tiver tempo.</p></details>
-    <details><summary>4. E se eu não souber falar?</summary><p>A pergunta vem pronta no material. Cada encontro termina com uma pergunta direta sobre a sua própria casa, para responder em voz alta — você não precisa inventar nada na hora.</p></details>
-    <details><summary>5. Como recebo?</summary><p>Arquivo digital (PDF) no e-mail, logo após a confirmação do pagamento. No Completo, também pelo WhatsApp.</p></details>
-    <details><summary>6. E se não servir para mim?</summary><p><strong>7 dias de garantia</strong>, reembolso de 100% dentro do prazo.</p></details>
+    <details><summary>1. Preciso ser pastor?</summary><p>Não. O Guia do Condutor traz o que falar em cada encontro.</p></details>
+    <details><summary>2. Funciona em dupla ou grupo?</summary><p>Sim — e também em casa, no culto doméstico.</p></details>
+    <details><summary>3. Quanto tempo dura?</summary><p>Cerca de 30 minutos.</p></details>
+    <details><summary>4. E se eu não souber falar?</summary><p>A pergunta vem pronta. Você não inventa nada na hora.</p></details>
+    <details><summary>5. Como recebo?</summary><p>PDF no e-mail, logo após a confirmação.</p></details>
+    <details><summary>6. E se não servir?</summary><p><strong>7 dias de garantia</strong>, com 100% de volta.</p></details>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap center">
     <p class="quote">“Queria ter aprendido isso antes de perder minha família.”</p>
-    <p style="font-size:.85rem;color:var(--mut)">Comentário literal em vídeo público sobre homens — a voz do público, não um depoimento sobre este material.</p>
-    <p class="subc" style="margin-top:18px">Daqui a uma semana você tem um encontro marcado. A pergunta é só esta: você chega com improviso, ou com uma cena de Jesus, um versículo e a pergunta certa para o homem falar a verdade em casa? Você não precisa ser pastor. Precisa de um caminho curto, bíblico e pronto para esta semana.</p>
+    <p style="font-size:.85rem;color:var(--mut)">Comentário público sobre homens — não um depoimento sobre este material.</p>
+    <p class="subc" style="margin-top:18px">Daqui a uma semana você tem um encontro marcado. Chegue com uma cena de Jesus, um versículo e a pergunta certa — não com improviso.</p>
     <p style="margin-top:22px"><a class="cta" href="#planos">QUERO MEUS 12 ENCONTROS →</a></p>
     <p class="micro" style="text-align:center;margin-top:12px">🔒 Pagamento seguro · Acesso imediato · 7 dias de garantia</p>
   </div>
@@ -418,7 +416,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   </div>
 </div>
 <footer><div class="wrap">
-  <p>Material digital para estudo bíblico pessoal, discipulado e grupos de homens. Este material não substitui acompanhamento pastoral, aconselhamento familiar ou tratamento profissional. Resultados de fé e de família dependem de cada homem; aqui você recebe o caminho e o roteiro, não uma promessa de cura ou de resultado garantido.</p>
+  <p>Material digital de estudo bíblico. Não substitui acompanhamento pastoral ou profissional. Você recebe o caminho e o roteiro, sem promessa de cura ou resultado garantido.</p>
 </div></footer>
 
 <script>
@@ -445,13 +443,24 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 
 <script>
 (function(){
+  // v9: rolagem infinita (autoplay loop). Segurar/clicar pausa; soltar retoma.
   var car=document.getElementById("carousel"); if(!car) return;
-  var track=car.querySelector(".caro-track"), slides=car.querySelectorAll(".caro-slide"), dotsBox=car.querySelector(".caro-dots"), i=0;
-  slides.forEach(function(_,idx){ var d=document.createElement("button"); d.type="button"; d.className="caro-dot"+(idx===0?" on":""); d.setAttribute("aria-label","Slide "+(idx+1)); d.addEventListener("click",function(){go(idx)}); dotsBox.appendChild(d); });
-  var dots=dotsBox.querySelectorAll(".caro-dot");
-  function go(n){ i=(n+slides.length)%slides.length; track.style.transform="translateX(-"+(i*100)+"%)"; dots.forEach(function(d,idx){d.classList.toggle("on",idx===i)}); }
-  car.querySelector(".prev").addEventListener("click",function(){go(i-1)});
-  car.querySelector(".next").addEventListener("click",function(){go(i+1)});
+  var track=car.querySelector(".caro-track");
+  // duplica a sequencia para o loop sem salto (-50%)
+  track.innerHTML += track.innerHTML;
+  function pause(){ car.classList.add("paused"); }
+  function resume(){ car.classList.remove("paused"); }
+  ["pointerdown","touchstart","mousedown"].forEach(function(ev){ car.addEventListener(ev,pause,{passive:true}); });
+  ["pointerup","pointercancel","pointerleave","touchend","mouseup","mouseleave"].forEach(function(ev){ car.addEventListener(ev,resume,{passive:true}); });
+  car.addEventListener("mouseenter",function(){}); // hover nao pausa: so segurar/clicar
+  window.__lpCarouselTest=function(){
+    var cs=getComputedStyle(track);
+    var before=cs.transform;
+    pause();
+    var pausedPlay=getComputedStyle(track).animationPlayState;
+    resume();
+    return {slides:track.querySelectorAll(".caro-slide").length,animation:cs.animationName,transformBefore:before,pausedPlayStateWhenHeld:pausedPlay};
+  };
 })();
 </script>
 
