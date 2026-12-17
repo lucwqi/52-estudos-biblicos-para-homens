@@ -16,6 +16,7 @@ window.LP_CONFIG = {
   pixelId: "", // PENDENTE: ID do nosso pixel Meta (HEAD fornecer)
   checkoutBasico: "https://link.syncpayments.com.br/NCkosR",
   checkoutCompleto: "https://link.syncpayments.com.br/67KIGZ",
+  checkoutSaida1290: "https://link.syncpayments.com.br/t0KJwy", // Funil: pop-up saida R$12,90 testado
   planoPadrao: "completo"
 };
 (function(){
@@ -130,6 +131,20 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 .plan .per{color:var(--gold);font-weight:700;font-size:.92rem}
 .plan .once{color:var(--mut);font-size:.88rem;margin-top:2px}
 .planhead{text-align:center;border-bottom:1px solid rgba(217,164,65,.35);padding-bottom:14px;margin-bottom:6px}
+
+.plan.basico{opacity:.82;background:#101a2e;border:1px solid #2c3850;padding:20px}
+.plan.basico .price{font-size:1.8rem;color:#aebacd}
+.plan.basico h3{color:#b9c4d4}
+.plan.completo-big{transform:scale(1.03);box-shadow:0 18px 50px rgba(217,164,65,.22);padding:30px 26px}
+@media(max-width:640px){.plan.completo-big{transform:none}}
+.popup{position:fixed;inset:0;background:rgba(4,8,16,.82);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.popup.open{display:flex}
+.popup-box{background:var(--card2);border:2px solid var(--gold);border-radius:14px;max-width:520px;width:100%;padding:28px 24px;text-align:center;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.popup-box h3{font-size:1.35rem;text-transform:uppercase}
+.popup-close{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;line-height:1}
+.popup-small{font-size:.82rem;margin-top:14px}
+.popup-small a{color:var(--mut);text-decoration:underline}
+.popup .close-link{background:none;border:none;color:var(--mut);font-size:.85rem;text-decoration:underline;cursor:pointer;margin-top:12px}
 </style>
 </head>
 <body>
@@ -160,11 +175,13 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <div class="carousel" id="carousel">
       <div style="overflow:hidden;border-radius:10px">
         <div class="caro-track">
+          <div class="caro-slide"><img src="assets/pag-capa-sumario.png" alt="Capa Fala em Casa e sumário dos 12 encontros"></div>
+          <div class="caro-slide"><img src="assets/pag-encontro.png" alt="Página de um encontro: Cena, Versículo, Pergunta e Desafio"></div>
+          <div class="caro-slide"><img src="assets/pag-guia.png" alt="Página do Guia do Condutor com o roteiro do encontro"></div>
+          <div class="caro-slide"><img src="assets/pag-bonus.png" alt="Páginas dos bônus 30 Conversas e Raio-X do Homem"></div>
           <div class="caro-slide"><img src="assets/hero-mockup.png" alt="Mockups dos materiais: trilha Fala em Casa e Guia do Condutor"></div>
           <div class="caro-slide"><img src="assets/prova-aberta.png" alt="Estudo aberto: Cena, Palavra e Fala"></div>
-          <div class="caro-slide"><img src="assets/mesa-aberta.png" alt="Homem abrindo a apostila na mesa, com Bíblia aberta e café"></div>
           <div class="caro-slide"><img src="assets/guia-condutor.png" alt="Guia do Condutor sobre a mesa com Bíblia aberta"></div>
-          <div class="caro-slide"><img src="assets/cena-encontro.png" alt="Dois homens estudando com a Bíblia aberta sobre a mesa"></div>
           <div class="caro-slide"><img src="assets/bonus-covers.png" alt="Capas dos 3 bônus do plano Completo"></div>
         </div>
       </div>
@@ -285,8 +302,8 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     <div class="rule"><i></i></div>
     <p class="center" style="color:var(--mut)">Pagamento único. Sem mensalidade.</p>
     <div class="grid hero2" style="margin-top:18px;align-items:stretch">
-      <div class="plan">
-        <div class="planhead"><span class="badge">Plano Básico</span><h3 style="margin-top:10px">Comece pelos primeiros encontros</h3></div>
+      <div class="plan basico">
+        <div class="planhead"><span class="badge" style="opacity:.7">Plano Básico</span><h3 style="margin-top:10px">Comece pelos primeiros encontros</h3></div>
         <ul class="incl">
           <li>Começo da trilha Fala em Casa (Cena → Palavra → Fala)</li>
           <li>Guia do Condutor, 1 página por encontro</li>
@@ -299,9 +316,9 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
         <div class="price">R$17,90</div>
         <div class="once">você paga uma vez só</div>
         <div class="per">menos de R$1,50 por encontro da trilha</div>
-        <p style="margin-top:16px"><a class="cta" data-checkout="basico" href="#" rel="nofollow sponsored" style="width:100%">QUERO MEUS 12 ENCONTROS</a></p>
+        <p style="margin-top:16px"><a class="cta sec" id="btnBasico" href="#" rel="nofollow sponsored" style="width:100%">QUERO MEUS 12 ENCONTROS</a></p>
       </div>
-      <div class="plan destaque">
+      <div class="plan destaque completo-big">
         <div class="planhead"><span class="badge">O mais completo</span><h3 style="margin-top:10px">Plano Completo: trilha + acervo + bônus</h3></div>
         <ul class="incl">
           <li>Trilha Fala em Casa completa</li>
@@ -374,6 +391,28 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   </div>
 </section>
 
+
+<div class="popup" id="popupBasico" role="dialog" aria-modal="true">
+  <div class="popup-box">
+    <button class="popup-close" type="button" data-close aria-label="Fechar">&times;</button>
+    <span class="badge">Antes de continuar</span>
+    <h3 style="margin-top:12px">O Completo vale mais a pena</h3>
+    <p>Por <strong>R$27,90</strong> você leva a trilha completa dos 12 encontros, o acervo inteiro e os 3 bônus. O Básico para nos primeiros encontros.</p>
+    <p><a class="cta" data-checkout="completo" href="#" rel="nofollow sponsored" style="width:100%">QUERO MEUS 12 ENCONTROS COMPLETOS</a></p>
+    <p class="popup-small">não, continuar com o plano Básico <a href="#" id="seguirBasico">R$17,90</a></p>
+  </div>
+</div>
+
+<div class="popup" id="popupSaida" role="dialog" aria-modal="true">
+  <div class="popup-box">
+    <button class="popup-close" type="button" data-close aria-label="Fechar">&times;</button>
+    <span class="badge">Oferta especial de saída</span>
+    <h3 style="margin-top:12px">Leve o Completo por R$12,90</h3>
+    <p>Só agora, neste fechamento: o plano Completo (12 encontros + acervo + 3 bônus) por <strong>R$12,90</strong>, pagamento único.</p>
+    <p><a class="cta" id="btnSaida" href="#" rel="nofollow sponsored" style="width:100%">QUERO MEUS 12 ENCONTROS COMPLETOS</a></p>
+    <button class="close-link" type="button" data-close>Não, vou sair sem o material</button>
+  </div>
+</div>
 <footer><div class="wrap">
   <p>Material digital para estudo bíblico pessoal, discipulado e grupos de homens. Este material não substitui acompanhamento pastoral, aconselhamento familiar ou tratamento profissional. Resultados de fé e de família dependem de cada homem; aqui você recebe o caminho e o roteiro, não uma promessa de cura ou de resultado garantido.</p>
 </div></footer>
@@ -409,6 +448,34 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   function go(n){ i=(n+slides.length)%slides.length; track.style.transform="translateX(-"+(i*100)+"%)"; dots.forEach(function(d,idx){d.classList.toggle("on",idx===i)}); }
   car.querySelector(".prev").addEventListener("click",function(){go(i-1)});
   car.querySelector(".next").addEventListener("click",function(){go(i+1)});
+})();
+</script>
+
+<script>
+(function(){
+  var cfg=window.LP_CONFIG||{}; var utm=window.LP_UTM||{};
+  try{ var s=JSON.parse(sessionStorage.getItem("lp_utm")||"{}"); for(var k in s){ if(!utm[k]) utm[k]=s[k]; } }catch(e){}
+  function withUtm(u){ if(!u) return "#planos"; var sep=u.indexOf("?")>-1?"&":"?"; var ps=[]; for(var k in utm) ps.push(encodeURIComponent(k)+"="+encodeURIComponent(utm[k])); return u+(ps.length?sep+ps.join("&"):""); }
+  function open(id){ var el=document.getElementById(id); if(el) el.classList.add("open"); }
+  function closeAll(){ document.querySelectorAll(".popup.open").forEach(function(x){x.classList.remove("open")}); }
+  document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeAll); });
+  document.querySelectorAll(".popup").forEach(function(p){ p.addEventListener("click", function(e){ if(e.target===p) closeAll(); }); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeAll(); });
+  // Basico -> popup Completo
+  var bb=document.getElementById("btnBasico");
+  if(bb){ bb.addEventListener("click", function(e){ e.preventDefault(); open("popupBasico"); }); }
+  var sb=document.getElementById("seguirBasico");
+  if(sb){ sb.href=withUtm(cfg.checkoutBasico); }
+  // Saida popup checkout (Completo especial)
+  var bs=document.getElementById("btnSaida");
+  if(bs){ bs.href=withUtm(cfg.checkoutSaida1290 || cfg.checkoutCompleto); }
+  var saidaShown=false;
+  function showSaida(){ if(saidaShown) return; if(document.querySelector(".popup.open")) return; saidaShown=true; open("popupSaida"); }
+  document.addEventListener("mouseout", function(e){ if(!e.relatedTarget && e.clientY<8) showSaida(); });
+  // Mobile: sair = voltar rapido / visibility hidden prolongado
+  var t0=Date.now();
+  document.addEventListener("visibilitychange", function(){ if(document.hidden && Date.now()-t0>5000){ setTimeout(showSaida, 300); } });
+  window.__lpTestSaida=showSaida; window.__lpOpenBasico=function(){ open("popupBasico"); };
 })();
 </script>
 </body>
