@@ -23,14 +23,14 @@ window.LP_CONFIG = {
   var qs = new URLSearchParams(location.search);
   var utm = {};
   // v10: valores internos/de teste (ex.: openbot, teste*) nunca vazam para checkout nem ficam na URL recebida pelo visitante.
-  function limpo(v){ return v && !/^(openbot|teste)/i.test(v); }
+  function limpo(v,k){ if(!v) return false; if(k==='utm_source') return !/^(openbot|teste)/i.test(v); return !(/^openbot/i.test(v)||v==='teste'); }
   ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){
-    if(qs.get(k) && limpo(qs.get(k))) utm[k]=qs.get(k);
+    if(qs.get(k) && limpo(qs.get(k),k)) utm[k]=qs.get(k);
   });
   try{
     var urlLimpa = new URL(location.href);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
-      if(urlLimpa.searchParams.has(k) && !limpo(urlLimpa.searchParams.get(k))) urlLimpa.searchParams.delete(k);
+      if(urlLimpa.searchParams.has(k) && !limpo(urlLimpa.searchParams.get(k),k)) urlLimpa.searchParams.delete(k);
     });
     if(urlLimpa.href!==location.href) history.replaceState(null,"",urlLimpa.href);
   }catch(e){}
@@ -432,7 +432,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 (function(){
   var cfg = window.LP_CONFIG || {};
   var utm = window.LP_UTM || {};
-  try{ var saved = JSON.parse(sessionStorage.getItem("lp_utm")||"{}"); for(var k in saved){ if(!utm[k] && saved[k] && !/^(openbot|teste)/i.test(saved[k])) utm[k]=saved[k]; } }catch(e){}
+  try{ var saved = JSON.parse(sessionStorage.getItem("lp_utm")||"{}"); for(var k in saved){ if(!utm[k] && saved[k] && !(/^(openbot|teste)/i.test(saved[k]) && (k==='utm_source'||saved[k]==='teste'||/^openbot/i.test(saved[k])))) utm[k]=saved[k]; } }catch(e){}
   function withUtm(url){
     if(!url || url.charAt(0)==="#") return url;
     var sep = url.indexOf("?")>-1 ? "&" : "?";
@@ -476,7 +476,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 <script>
 (function(){
   var cfg=window.LP_CONFIG||{}; var utm=window.LP_UTM||{};
-  try{ var s=JSON.parse(sessionStorage.getItem("lp_utm")||"{}"); for(var k in s){ if(!utm[k] && s[k] && !/^(openbot|teste)/i.test(s[k])) utm[k]=s[k]; } }catch(e){}
+  try{ var s=JSON.parse(sessionStorage.getItem("lp_utm")||"{}"); for(var k in s){ if(!utm[k] && s[k] && !(/^(openbot|teste)/i.test(s[k]) && (k==='utm_source'||s[k]==='teste'||/^openbot/i.test(s[k])))) utm[k]=s[k]; } }catch(e){}
   function withUtm(u){ if(!u) return "#planos"; var sep=u.indexOf("?")>-1?"&":"?"; var ps=[]; for(var k in utm) ps.push(encodeURIComponent(k)+"="+encodeURIComponent(utm[k])); return u+(ps.length?sep+ps.join("&"):""); }
   function open(id){ var el=document.getElementById(id); if(el) el.classList.add("open"); }
   function closeAll(){ document.querySelectorAll(".popup.open").forEach(function(x){x.classList.remove("open")}); }
