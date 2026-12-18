@@ -102,7 +102,7 @@ section{padding:44px 0}
 .plan ul{padding-left:18px;color:var(--txt)}
 .plan li{margin:.45em 0}
 .badge{display:inline-block;background:rgba(217,164,65,.14);color:var(--gold);border:1px solid var(--goldline);border-radius:999px;padding:3px 12px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.garantia{max-width:760px;margin:26px auto 0;border:2px solid var(--gold);border-radius:14px;padding:28px 24px;background:linear-gradient(180deg,#16233c,#101a2e);text-align:center}
+.garantia{max-width:760px;margin:38px auto 0;border:2px solid var(--gold);border-radius:14px;padding:28px 24px;background:linear-gradient(180deg,#16233c,#101a2e);text-align:center}
 .seal{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);font-family:var(--serif)}
 .seal b{font-size:1.7rem;line-height:1}
 .seal span{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
@@ -309,7 +309,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
       <div class="card"><span class="badge">Bônus 3</span><h3>Mensagens prontas para o grupo + atualizações</h3><p>Blocos prontos para copiar e colar no grupo da dupla — o encontro começa antes de chegar. Atualizações no mesmo e-mail da entrega, só no Completo.</p></div>
     </div>
 
-    <div class="garantia" style="margin:0 auto 34px;max-width:640px">
+    <div class="garantia" style="margin:38px auto 44px;max-width:640px">
       <div class="seal"><b>7</b><span>dias</span></div>
       <h3 style="margin-top:0">7 dias para testar no seu grupo</h3>
       <p><strong>7 dias de garantia:</strong> conduza o primeiro encontro. Se não servir, receba 100% de volta.</p>
@@ -492,12 +492,44 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   // Saida popup checkout (Completo especial)
   var bs=document.getElementById("btnSaida");
   if(bs){ bs.href=withUtm(cfg.checkoutSaida1290 || cfg.checkoutCompleto); }
-  var saidaShown=false;
-  function showSaida(){ if(saidaShown) return; if(document.querySelector(".popup.open")) return; saidaShown=true; open("popupSaida"); }
-  document.addEventListener("mouseout", function(e){ if(!e.relatedTarget && e.clientY<8) showSaida(); });
-  // Mobile: sair = voltar rapido / visibility hidden prolongado
+  // Saida 1x por sessao (sessionStorage: sobrevive a reload, nao so em memoria)
+  var SAIDA_KEY="lp_saida_shown_v13";
+  function saidaJaFoi(){ try{ return sessionStorage.getItem(SAIDA_KEY)==="1"; }catch(e){ return false; } }
+  function showSaida(){
+    if(saidaJaFoi()) return;
+    if(document.querySelector(".popup.open")) return;
+    try{ sessionStorage.setItem(SAIDA_KEY,"1"); }catch(e){}
+    open("popupSaida");
+  }
   var t0=Date.now();
-  document.addEventListener("visibilitychange", function(){ if(document.hidden && Date.now()-t0>5000){ setTimeout(showSaida, 300); } });
+  // Desktop: intencao real de sair = mouse subindo ate o topo e saindo da janela.
+  // Exige movimento para cima recente (mouse indo ao topo para rolar/ler nao dispara).
+  var lastY=null,lastT=0;
+  document.addEventListener("mousemove", function(e){ lastY=e.clientY; lastT=Date.now(); }, {passive:true});
+  document.addEventListener("mouseout", function(e){
+    if(e.relatedTarget) return;
+    if(e.clientY>8) return;
+    if(Date.now()-t0<3000) return;
+    if(lastY!==null && e.clientY>lastY) return; // nao estava subindo
+    showSaida();
+  });
+  // Mobile/conversao de aba: esconder a pagina (trocar de app/aba) depois de ter rolado e lido um pouco.
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) return;
+    if(Date.now()-t0<5000) return;
+    if(window.scrollY<300) return;
+    showSaida();
+  });
+  // Mobile: botao/gesto voltar = intencao de sair (guard so na 1a vez; depois deixa sair)
+  try{
+    var guardKey="lp_saida_guard_v13";
+    if(!sessionStorage.getItem(guardKey)){ sessionStorage.setItem(guardKey,"1"); history.pushState({lpSaidaGuard:true},"",location.href); }
+    window.addEventListener("popstate", function(){
+      if(saidaJaFoi()) return; // ja mostrou nesta sessao: nao intercepta de novo
+      showSaida();
+      try{ history.pushState({lpSaidaGuard:true},"",location.href); }catch(e){}
+    });
+  }catch(e){}
   window.__lpTestSaida=showSaida; window.__lpOpenBasico=function(){ open("popupBasico"); };
 })();
 </script>
