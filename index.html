@@ -29,9 +29,18 @@ window.LP_CONFIG = {
   var utm = {};
   // v10: valores internos/de teste (ex.: openbot, teste*) nunca vazam para checkout nem ficam na URL recebida pelo visitante.
   function limpo(v,k){ if(!v) return false; if(k==='utm_source') return !/^(openbot|teste)/i.test(v); return !(/^openbot/i.test(v)||v==='teste'); }
-  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){
+  // v20 tracking (HEAD 18/12): captura utm_* + src + fbclid/gclid; URL nova vence, mas a
+  // persistencia sobrevive ate o checkout (localStorage + sessionStorage, merge sem apagar
+  // o salvo quando a pagina carrega sem parametros). Pixel segue vazio ate o ID do Gestor.
+  var KEYS=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","fbclid","gclid"];
+  KEYS.forEach(function(k){
     if(qs.get(k) && limpo(qs.get(k),k)) utm[k]=qs.get(k);
   });
+  try{
+    var savedUtm={};
+    try{ savedUtm=JSON.parse(localStorage.getItem("lp_utm")||sessionStorage.getItem("lp_utm")||"{}")||{}; }catch(e){ savedUtm={}; }
+    KEYS.forEach(function(k){ if(!utm[k] && savedUtm[k] && limpo(savedUtm[k],k)) utm[k]=savedUtm[k]; });
+  }catch(e){}
   try{
     var urlLimpa = new URL(location.href);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
@@ -40,7 +49,12 @@ window.LP_CONFIG = {
     if(urlLimpa.href!==location.href) history.replaceState(null,"",urlLimpa.href);
   }catch(e){}
   window.LP_UTM = utm;
-  try{ sessionStorage.setItem("lp_utm", JSON.stringify(utm)); }catch(e){}
+  try{ if(Object.keys(utm).length){ localStorage.setItem("lp_utm", JSON.stringify(utm)); sessionStorage.setItem("lp_utm", JSON.stringify(utm)); } }catch(e){}
+  // Ponto unico de disparo: so roda com pixelId real (nunca placeholder/ID falso).
+  window.LP_TRACK=function(ev,params){
+    try{ if(window.LP_CONFIG.pixelId && window.fbq){ if(params){ fbq("track",ev,params); }else{ fbq("track",ev); } return true; } }catch(e){}
+    return false;
+  };
   if(window.LP_CONFIG.pixelId){
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -436,21 +450,33 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
 (function(){
   var cfg = window.LP_CONFIG || {};
   var utm = window.LP_UTM || {};
-  try{ var saved = JSON.parse(sessionStorage.getItem("lp_utm")||"{}"); for(var k in saved){ if(!utm[k] && saved[k] && !(/^(openbot|teste)/i.test(saved[k]) && (k==='utm_source'||saved[k]==='teste'||/^openbot/i.test(saved[k])))) utm[k]=saved[k]; } }catch(e){}
+  try{ var saved = JSON.parse(localStorage.getItem("lp_utm")||sessionStorage.getItem("lp_utm")||"{}"); for(var k in saved){ if(!utm[k] && saved[k] && !(/^(openbot|teste)/i.test(saved[k]) && (k==='utm_source'||saved[k]==='teste'||/^openbot/i.test(saved[k])))) utm[k]=saved[k]; } }catch(e){}
   function withUtm(url){
     if(!url || url.charAt(0)==="#") return url;
     var sep = url.indexOf("?")>-1 ? "&" : "?";
     var parts=[]; for(var k in utm){ parts.push(encodeURIComponent(k)+"="+encodeURIComponent(utm[k])); }
     return url + (parts.length ? sep+parts.join("&") : "");
   }
+  // v20: InitiateCheckout com valor do plano (pontos: CTAs dos planos + pop-ups/bump).
+  var VAL={basico:17.90, completo:27.90, completo_saida:12.90};
+  function ic(plan){ if(window.LP_TRACK){ window.LP_TRACK("InitiateCheckout",{content_name:plan, content_category:"lp_planos", value:VAL[plan]||null, currency:"BRL"}); } }
   document.querySelectorAll("[data-checkout]").forEach(function(a){
     var plan = a.getAttribute("data-checkout");
     var base = plan==="basico" ? cfg.checkoutBasico : cfg.checkoutCompleto;
     a.href = withUtm(base || "#oferta");
-    a.addEventListener("click", function(){
-      if(window.fbq && cfg.pixelId){ fbq("track","InitiateCheckout",{content_name:plan}); }
-    });
+    a.addEventListener("click", function(){ ic(plan); });
   });
+  ["seguirBasico"].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener("click", function(){ ic("basico"); }); });
+  var bsIC=document.getElementById("btnSaida"); if(bsIC) bsIC.addEventListener("click", function(){ ic("completo_saida"); });
+  // v20: ViewContent 1x quando a secao de planos aparece na tela.
+  (function(){
+    var el=document.getElementById("planos"); if(!el) return; var fired=false;
+    function fire(){ if(fired) return; fired=true; if(window.LP_TRACK) window.LP_TRACK("ViewContent",{content_name:"12-encontros-planos", content_category:"lp"}); }
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ fire(); io.disconnect(); } }); },{threshold:0.25});
+      io.observe(el);
+    }else{ fire(); }
+  })();
 })();
 </script>
 
