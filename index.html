@@ -522,13 +522,12 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   // Saida popup checkout (Completo especial)
   var bs=document.getElementById("btnSaida");
   if(bs){ bs.href=withUtm(cfg.checkoutSaida1290 || cfg.checkoutCompleto); }
-  // Saida 1x por sessao (sessionStorage: sobrevive a reload, nao so em memoria)
+  // v23 (ordem do dono 18/12): pop-up de saida TODA vez que tentar sair, sem trava de 1x/sessao.
+  // Fechou e tentou sair de novo -> aparece de novo (desktop mouseleave no topo; mobile voltar/gesto).
   var SAIDA_KEY="lp_saida_shown_v13";
-  function saidaJaFoi(){ try{ return sessionStorage.getItem(SAIDA_KEY)==="1"; }catch(e){ return false; } }
+  try{ sessionStorage.removeItem(SAIDA_KEY); }catch(e){} // limpa a trava antiga v13 em quem ja viu
   function showSaida(){
-    if(saidaJaFoi()) return;
-    if(document.querySelector(".popup.open")) return;
-    try{ sessionStorage.setItem(SAIDA_KEY,"1"); }catch(e){}
+    if(document.querySelector(".popup.open")) return; // nao empilha sobre outro pop-up aberto
     open("popupSaida");
   }
   var t0=Date.now();
@@ -550,12 +549,11 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     if(window.scrollY<300) return;
     showSaida();
   });
-  // Mobile: botao/gesto voltar = intencao de sair (guard so na 1a vez; depois deixa sair)
+  // Mobile: botao/gesto voltar = intencao de sair. v23: guarda TODA carga e rearma a cada
+  // tentativa (popstate -> pop-up + pushState de novo), entao sair de novo mostra de novo.
   try{
-    var guardKey="lp_saida_guard_v13";
-    if(!sessionStorage.getItem(guardKey)){ sessionStorage.setItem(guardKey,"1"); history.pushState({lpSaidaGuard:true},"",location.href); }
+    history.pushState({lpSaidaGuard:true},"",location.href);
     window.addEventListener("popstate", function(){
-      if(saidaJaFoi()) return; // ja mostrou nesta sessao: nao intercepta de novo
       showSaida();
       try{ history.pushState({lpSaidaGuard:true},"",location.href); }catch(e){}
     });
