@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "52-estudos-lp.vercel.app" }],
+      "destination": "https://12-encontros-lp.vercel.app/$1",
+      "statusCode": 301
+    }
+  ]
+}
