@@ -530,6 +530,17 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     if(document.querySelector(".popup.open")) return; // nao empilha sobre outro pop-up aberto
     open("popupSaida");
   }
+  // v24 bugfix (dono 18/12): clique em ancora/botao interno (#planos etc.) NAO e saida.
+  // Causa: navegar por hash dispara popstate, que o guard mobile confundia com "voltar".
+  // Agora: clique interno (e hashchange) marca a hora; popstate/visibility/mouseout logo
+  // depois disso sao ignorados. Tentativa real de sair segundos depois segue abrindo.
+  var internalNavAt=0;
+  document.addEventListener("click", function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href^="#"], [data-checkout], #btnSaida, #seguirBasico') : null;
+    if(a) internalNavAt=Date.now();
+  }, true);
+  window.addEventListener("hashchange", function(){ internalNavAt=Date.now(); });
+  function navegacaoInternaRecente(){ return Date.now()-internalNavAt<2000; }
   var t0=Date.now();
   // Desktop: intencao real de sair = mouse subindo ate o topo e saindo da janela.
   // Exige movimento para cima recente (mouse indo ao topo para rolar/ler nao dispara).
@@ -539,6 +550,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
     if(e.relatedTarget) return;
     if(e.clientY>8) return;
     if(Date.now()-t0<3000) return;
+    if(navegacaoInternaRecente()) return; // clique interno recente nao e saida
     if(lastY!==null && e.clientY>lastY) return; // nao estava subindo
     showSaida();
   });
@@ -546,6 +558,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   document.addEventListener("visibilitychange", function(){
     if(!document.hidden) return;
     if(Date.now()-t0<5000) return;
+    if(navegacaoInternaRecente()) return; // indo a outro botao/checkout nao e saida
     if(window.scrollY<300) return;
     showSaida();
   });
@@ -554,6 +567,7 @@ footer{border-top:1px solid var(--goldline);padding:26px 0 44px;color:var(--mut)
   try{
     history.pushState({lpSaidaGuard:true},"",location.href);
     window.addEventListener("popstate", function(){
+      if(navegacaoInternaRecente() || location.hash) return; // hash interna (#planos) nao e voltar/sair
       showSaida();
       try{ history.pushState({lpSaidaGuard:true},"",location.href); }catch(e){}
     });
